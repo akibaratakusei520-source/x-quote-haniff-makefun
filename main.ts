@@ -40,4 +40,12 @@ const handed = JSON.parse(readFileSync(target, 'utf8')) as { url?: unknown };
 if (typeof handed.url !== 'string' || !handed.url.startsWith('https://x.com/')) {
   fail('POST.json in the output does not name an X post');
 }
-console.log(`POST.json copied; the entry post is ${handed.url}`);
+const postUrl = new URL(handed.url);
+const pathParts = postUrl.pathname.split('/').filter((part) => part.length > 0);
+const statusId = pathParts[pathParts.length - 1];
+if (!/^\d+$/.test(statusId)) {
+  fail(`POST.json names ${handed.url}, which has no numeric post id`);
+}
+const bytes = readFileSync(target).length;
+console.log(`POST.json copied (${bytes} bytes); the entry post is ${handed.url}`);
+console.log(`post id ${statusId}, account @${pathParts[0]}`);

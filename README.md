@@ -19,6 +19,14 @@ quotes added together, read once by the house after entries close.
 - `POST.json` names the post; `main.ts` copies it to the output directory and
   checks that it really names an X post.
 
+## Scoring and dates
+
+- Scoring is the post's likes + reposts + quotes, read once after entries close;
+  the top two posts share the $2 pool, $1 each.
+- Entries close 2026-12-03 15:00 UTC; the result is due 2026-12-17.
+- The post stays public and untouched until the result is in, so the counts the
+  house reads are the counts the post earned.
+
 ## Run it
 
 ```sh
